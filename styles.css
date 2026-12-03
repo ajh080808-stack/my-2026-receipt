@@ -518,6 +518,11 @@ input[type="range"]::-moz-range-thumb{
   .spec{display:none}
 }
 @media (max-width:560px){
+  .site-head{padding:16px 16px 0}
+  .brand-name{font-size:13px;white-space:nowrap}
+  .brand-tag{display:none}
+  .sound-btn{height:28px;padding:0 10px;font-size:9px;white-space:nowrap}
+  .sound-btn .dot{width:4px;height:4px}
   h1.title{font-size:33px;line-height:1.08;letter-spacing:-.045em;margin-top:16px}
   .lede{font-size:13.5px;margin-top:16px}
   .panel{margin-top:30px}
