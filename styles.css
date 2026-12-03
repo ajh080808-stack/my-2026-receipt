@@ -1,5 +1,5 @@
 /* =========================================================
-   2026 내 영수증 / styles
+   내 돈 내고 일한 영수증 / styles
    ========================================================= */
 
 :root{
@@ -99,6 +99,7 @@ h1.title{
 .lede{
   margin-top:20px;max-width:36ch;
   font-size:14.5px;line-height:1.72;color:var(--text-dim);letter-spacing:-.005em;
+  word-break:keep-all;
 }
 .lede b{color:var(--text);font-weight:560}
 

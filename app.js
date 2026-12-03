@@ -1,5 +1,5 @@
 /* =========================================================
-   2026 내 영수증
+   내 돈 내고 일한 영수증
    단일 페이지. 서버 없음. 저장은 브라우저 안에서만.
    ========================================================= */
 (function () {
@@ -582,7 +582,7 @@
     paperEl.innerHTML = '' +
       '<div class="r-head">' +
         '<div class="r-mark">' + ICON + '</div>' +
-        '<h2 class="r-title">2026 내 영수증</h2>' +
+        '<h2 class="r-title">내 돈 내고 일한 영수증</h2>' +
         '<p class="r-sub">올해의 고생 결산서</p>' +
       '</div>' +
       '<div class="r-meta">' +
@@ -853,11 +853,11 @@
   /* ---------------- copy ---------------- */
 
   function shareText(d) {
-    return '2026 내 영수증\n' +
+    return '내 돈 내고 일한 영수증\n' +
       '올해의 고생 총액 ' + fmt(d.total) + '원\n' +
       '결제 수단: ' + d.card + '\n' +
       '한 줄 평: ' + d.review + '\n\n' +
-      '내 영수증 뽑기\n' + shareURL();
+      '야근에 커피값까지 모아 지잉 뽑아줌\n' + shareURL();
   }
 
   function copyLink() {
@@ -1003,7 +1003,7 @@
     ctx.fillStyle = COL.ink;
     ctx.font = sans(760, 17);
     ctx.textAlign = 'center';
-    ctx.fillText('2026 내 영수증', cx, cursor + 10);
+    ctx.fillText('내 돈 내고 일한 영수증', cx, cursor + 10);
     cursor += 28;
     ctx.fillStyle = COL.mut;
     ctx.font = mono(400, 8.5);
@@ -1287,7 +1287,7 @@
     var ctx = cv.getContext('2d');
 
     // fonts
-    var allText = ['2026 내 영수증 올해의 고생 결산서 일련번호 발행일 고객명 업종 품목 금액 원 소계 웃음 면세 눈치 봉사료 올해의 고생 총액 결제 수단 미수금 받을 날 아직 없음 한 줄 평 올해도 수고하셨습니다 본 세금 계산서가 아닙니다 환불은 7월 일에 다시 시작됩니다 수고했음 확인 ' + d.customer + ' ' + d.review + ' ' + d.card + ' ' + d.unpaid + ' ' + d.items.map(function (i) { return i.name + i.unit; }).join(' ')].join(' ');
+    var allText = ['내 돈 내고 일한 영수증 올해의 고생 결산서 일련번호 발행일 고객명 업종 품목 금액 원 소계 웃음 면세 눈치 봉사료 올해의 고생 총액 결제 수단 미수금 받을 날 아직 없음 한 줄 평 올해도 수고하셨습니다 본 세금 계산서가 아닙니다 환불은 7월 일에 다시 시작됩니다 수고했음 확인 ' + d.customer + ' ' + d.review + ' ' + d.card + ' ' + d.unpaid + ' ' + d.items.map(function (i) { return i.name + i.unit; }).join(' ')].join(' ');
     try {
       await document.fonts.ready;
       await Promise.all([
@@ -1327,7 +1327,7 @@
     drawTracked(ctx, '2026년 결산', W / 2, 120, 5, 'center');
     ctx.fillStyle = '#f2f1ec';
     ctx.font = sans(760, 62);
-    ctx.fillText('2026 내 영수증', W / 2, 198);
+    ctx.fillText('내 돈 내고 일한 영수증', W / 2, 198);
     ctx.fillStyle = '#8d887c';
     ctx.font = mono(400, 19);
     drawTracked(ctx, '올해의 고생 결산서', W / 2, 240, 4, 'center');
@@ -1364,7 +1364,7 @@
     var a = document.createElement('a');
     var objUrl = URL.createObjectURL(blob);
     a.href = objUrl;
-    a.download = '2026-내-영수증-' + d.serial + '.png';
+    a.download = '내-돈-내고-일한-영수증-' + d.serial + '.png';
     document.body.appendChild(a);
     a.click();
     setTimeout(function () {
