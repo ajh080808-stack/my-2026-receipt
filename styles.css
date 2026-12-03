@@ -160,6 +160,7 @@ h1.title{
 .seg-btn:hover{color:var(--text);background:#151517}
 .seg-btn[aria-pressed="true"]{background:rgba(241,240,235,.1);color:var(--text)}
 .seg-btn[aria-pressed="true"]:hover{background:rgba(241,240,235,.14)}
+.seg-single{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--text-mut);padding-left:2px}
 .slider-year{
   font-family:var(--mono);font-size:10.5px;color:var(--text-mut);letter-spacing:.01em;
   white-space:nowrap;font-variant-numeric:tabular-nums;

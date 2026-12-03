@@ -99,8 +99,7 @@
           ], def: { p: 'week', v: 1 } },
         { key: 'sub', label: 'AI 구독', unit: '개월', price: 22000, item: 'AI 구독료 12개월', unpaid: true,
           periods: [
-            { k: 'month', f: 12, min: 0, max: 60, step: 1, unit: '개월' },
-            { k: 'year', f: 1, min: 0, max: 12, step: 1, unit: '년' }
+            { k: 'year', f: 12, min: 0, max: 12, step: 1, unit: '개' }
           ], def: { p: 'year', v: 4 } },
         { key: 'killed', label: '접은 아이디어', unit: '개', price: 30000, item: '접은 아이디어 기회비용',
           periods: [
@@ -465,7 +464,7 @@
   function annualNote(i) {
     var it = MODES[state.mode].items[i];
     var p = currentPeriod(i);
-    if (p.k === 'year') return '';
+    if (p.f === 1) return '';
     return '연 ' + fmt(state.values[i]) + it.unit;
   }
 
@@ -485,10 +484,10 @@
       slidersEl.innerHTML = mode.items.map(function (it, i) {
         var p = currentPeriod(i);
         var n = countOf(i);
-        var seg = it.periods.map(function (pp) {
+        var seg = it.periods.length > 1 ? '<div class="seg" role="group" aria-label="' + it.label + ' 주기">' + it.periods.map(function (pp) {
           var on = state.periods[i] === pp.k;
           return '<button class="seg-btn" type="button" data-i="' + i + '" data-p="' + pp.k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + PERIODS[pp.k].label + '</button>';
-        }).join('');
+        }).join('') + '</div>' : '<span class="seg-single">' + (periodOf(it, it.def.p) ? PERIODS[it.def.p].label : '') + '</span>';
         return '' +
           '<div class="slider">' +
             '<div class="slider-top">' +
@@ -496,7 +495,7 @@
               '<span class="slider-val"><b data-val="' + i + '">' + fmt(n) + '</b><span data-unit="' + i + '">' + (p.unit || it.unit) + '</span></span>' +
             '</div>' +
             '<div class="slider-sub">' +
-              '<div class="seg" role="group" aria-label="' + it.label + ' 주기">' + seg + '</div>' +
+              seg +
               '<span class="slider-year" data-year="' + i + '">' + annualNote(i) + '</span>' +
             '</div>' +
             '<input type="range" min="' + p.min + '" max="' + p.max + '" step="' + p.step + '" value="' + n + '" ' +
@@ -537,6 +536,8 @@
     state.periods[i] = k;
     state.values[i] = n * p.f;
     renderControls(true);
+    var btn = slidersEl.querySelector('.seg-btn[data-i="' + i + '"][data-p="' + k + '"]');
+    if (btn) { try { btn.focus({ preventScroll: true }); } catch (e) { btn.focus(); } }
   }
 
   function onSliderInput(e) {
