@@ -584,7 +584,7 @@
         if (instant || reduced) {
           paperClip.style.transition = 'none';
           paperClip.style.height = h + 'px';
-          finishPrint(d);
+          finishPrint(d, true);
           return;
         }
         printing = true;
@@ -605,7 +605,7 @@
     });
   }
 
-  function finishPrint(d) {
+  function finishPrint(d, instant) {
     printing = false;
     clearTimeout(printTimer);
     var unit = $('.print-unit');
@@ -617,7 +617,10 @@
     printerTxt.textContent = 'Standby';
     stageSide.classList.add('show');
     var el = $('#totalNum');
-    if (el) countUp(el, d.total, 900);
+    if (el) {
+      if (instant) el.textContent = fmt(d.total) + '원';
+      else countUp(el, d.total, 900);
+    }
 
     // keep the shareable url in the address bar
     try { history.replaceState(null, '', shareURL()); } catch (e) {}
