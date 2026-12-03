@@ -13,6 +13,14 @@
 
   /* ---------------- data ---------------- */
 
+  /* 주기 토글: 하루 / 주 / 달 / 년. f는 연간 환산 배수 */
+  var PERIODS = {
+    day: { label: '하루', f: 365 },
+    week: { label: '주', f: 52 },
+    month: { label: '달', f: 12 },
+    year: { label: '년', f: 1 }
+  };
+
   var MODES = {
     worker: {
       name: '직장인',
@@ -22,17 +30,47 @@
       empties: ['웃음 (면세)', '월급 (스침)'],
       copy: '야근, 커피, 회식까지 다 넣었습니다. 빠진 건 월급뿐입니다.',
       items: [
-        { key: 'overtime', label: '야근', unit: '회', min: 0, max: 180, step: 1, def: 47, price: 12000, item: '야근 수당 미지급분', unpaid: true },
-        { key: 'coffee', label: '커피', unit: '잔', min: 0, max: 900, step: 1, def: 412, price: 4500, item: '커피 수혈비' },
-        { key: 'dinner', label: '회식', unit: '회', min: 0, max: 60, step: 1, def: 21, price: 38000, item: '회식 참석비' },
-        { key: 'quit', label: '퇴사 충동', unit: '회', min: 0, max: 200, step: 1, def: 96, price: 5000, item: '퇴사 충동 인내비' },
-        { key: 'commute', label: '출근', unit: '회', min: 0, max: 260, step: 1, def: 231, price: 3000, item: '출근 교통비' },
-        { key: 'praise', label: '칭찬', unit: '회', min: 0, max: 40, step: 1, def: 3, price: 30000, item: '상사 칭찬 (귀함)' }
+        { key: 'overtime', label: '야근', unit: '회', price: 12000, item: '야근 수당 미지급분', unpaid: true,
+          periods: [
+            { k: 'week', f: 52, min: 0, max: 7, step: 1 },
+            { k: 'month', f: 12, min: 0, max: 31, step: 1 },
+            { k: 'year', f: 1, min: 0, max: 365, step: 1 }
+          ], def: { p: 'month', v: 4 } },
+        { key: 'coffee', label: '커피', unit: '잔', price: 4500, item: '커피 수혈비',
+          periods: [
+            { k: 'day', f: 365, min: 0, max: 8, step: 1 },
+            { k: 'week', f: 52, min: 0, max: 56, step: 1 },
+            { k: 'month', f: 12, min: 0, max: 240, step: 1 },
+            { k: 'year', f: 1, min: 0, max: 2900, step: 1 }
+          ], def: { p: 'day', v: 2 } },
+        { key: 'dinner', label: '회식', unit: '회', price: 38000, item: '회식 참석비',
+          periods: [
+            { k: 'week', f: 52, min: 0, max: 7, step: 1 },
+            { k: 'month', f: 12, min: 0, max: 16, step: 1 },
+            { k: 'year', f: 1, min: 0, max: 200, step: 1 }
+          ], def: { p: 'month', v: 2 } },
+        { key: 'quit', label: '퇴사 충동', unit: '회', price: 5000, item: '퇴사 충동 인내비',
+          periods: [
+            { k: 'week', f: 52, min: 0, max: 7, step: 1 },
+            { k: 'month', f: 12, min: 0, max: 31, step: 1 },
+            { k: 'year', f: 1, min: 0, max: 365, step: 1 }
+          ], def: { p: 'month', v: 8 } },
+        { key: 'commute', label: '출근', unit: '회', price: 3000, item: '출근 교통비',
+          periods: [
+            { k: 'week', f: 52, min: 0, max: 7, step: 1 },
+            { k: 'month', f: 12, min: 0, max: 31, step: 1 },
+            { k: 'year', f: 1, min: 0, max: 365, step: 1 }
+          ], def: { p: 'week', v: 5 } },
+        { key: 'praise', label: '칭찬', unit: '회', price: 30000, item: '상사 칭찬 (귀함)',
+          periods: [
+            { k: 'month', f: 12, min: 0, max: 10, step: 1 },
+            { k: 'year', f: 1, min: 0, max: 120, step: 1 }
+          ], def: { p: 'year', v: 3 } }
       ],
       presets: [
-        { name: '야근 제조기', v: [132, 780, 34, 180, 248, 1] },
-        { name: '칼퇴 요정', v: [2, 96, 6, 21, 231, 12] },
-        { name: '평범한 회사원', v: [47, 412, 21, 96, 231, 3] }
+        { name: '야근 제조기', v: [144, 1095, 36, 156, 260, 1] },
+        { name: '칼퇴 요정', v: [12, 260, 6, 12, 260, 12] },
+        { name: '평범한 회사원', v: [48, 730, 24, 96, 260, 3] }
       ],
       reviews: [
         { when: function (v) { return v.overtime >= 90; }, text: function (v) { return '야근이 이제 취미인 줄 알았는데, 어느새 특기가 됐습니다. ' + v.overtime + '회면 충분히 자격이 있습니다.'; } },
@@ -53,17 +91,44 @@
       empties: ['웃음 (면세)', '수익 (미정)'],
       copy: '새벽 작업과 AI 구독료까지 넣었습니다. 수익 칸은 아직 비어 있습니다.',
       items: [
-        { key: 'dawn', label: '새벽 코딩', unit: '회', min: 0, max: 250, step: 1, def: 38, price: 15000, item: '새벽 코딩 수면 부족비' },
-        { key: 'sub', label: 'AI 구독', unit: '개', min: 0, max: 12, step: 1, def: 4, price: 264000, item: 'AI 구독료 12개월', unpaid: true },
-        { key: 'killed', label: '접은 아이디어', unit: '개', min: 0, max: 300, step: 1, def: 27, price: 30000, item: '접은 아이디어 기회비용' },
-        { key: 'shipped', label: '올린 프로젝트', unit: '개', min: 0, max: 60, step: 1, def: 6, price: 10000, item: '프로젝트 서버비' },
-        { key: 'learned', label: '배운 것', unit: '개', min: 0, max: 500, step: 1, def: 84, price: 5000, item: '새로 배운 것 (값 환산)' },
-        { key: 'prompt', label: '프롬프트', unit: '번', min: 0, max: 5000, step: 10, def: 1240, price: 500, item: '프롬프트 노가다비' }
+        { key: 'dawn', label: '새벽 코딩', unit: '회', price: 15000, item: '새벽 코딩 수면 부족비',
+          periods: [
+            { k: 'week', f: 52, min: 0, max: 7, step: 1 },
+            { k: 'month', f: 12, min: 0, max: 31, step: 1 },
+            { k: 'year', f: 1, min: 0, max: 365, step: 1 }
+          ], def: { p: 'week', v: 1 } },
+        { key: 'sub', label: 'AI 구독', unit: '개월', price: 22000, item: 'AI 구독료 12개월', unpaid: true,
+          periods: [
+            { k: 'month', f: 12, min: 0, max: 60, step: 1, unit: '개월' },
+            { k: 'year', f: 1, min: 0, max: 12, step: 1, unit: '년' }
+          ], def: { p: 'year', v: 4 } },
+        { key: 'killed', label: '접은 아이디어', unit: '개', price: 30000, item: '접은 아이디어 기회비용',
+          periods: [
+            { k: 'month', f: 12, min: 0, max: 30, step: 1 },
+            { k: 'year', f: 1, min: 0, max: 300, step: 1 }
+          ], def: { p: 'month', v: 2 } },
+        { key: 'shipped', label: '올린 프로젝트', unit: '개', price: 10000, item: '프로젝트 서버비',
+          periods: [
+            { k: 'month', f: 12, min: 0, max: 12, step: 1 },
+            { k: 'year', f: 1, min: 0, max: 60, step: 1 }
+          ], def: { p: 'year', v: 6 } },
+        { key: 'learned', label: '배운 것', unit: '개', price: 5000, item: '새로 배운 것 (값 환산)',
+          periods: [
+            { k: 'month', f: 12, min: 0, max: 40, step: 1 },
+            { k: 'year', f: 1, min: 0, max: 500, step: 1 }
+          ], def: { p: 'month', v: 7 } },
+        { key: 'prompt', label: '프롬프트', unit: '번', price: 500, item: '프롬프트 노가다비',
+          periods: [
+            { k: 'day', f: 365, min: 0, max: 40, step: 1 },
+            { k: 'week', f: 52, min: 0, max: 60, step: 1 },
+            { k: 'month', f: 12, min: 0, max: 260, step: 1 },
+            { k: 'year', f: 1, min: 0, max: 3200, step: 1 }
+          ], def: { p: 'week', v: 24 } }
       ],
       presets: [
-        { name: '새벽 3시 메이커', v: [112, 7, 88, 14, 220, 3200] },
-        { name: '일단 접었습니다', v: [18, 2, 71, 2, 42, 380] },
-        { name: '사이드 프로젝트', v: [38, 4, 27, 6, 84, 1240] }
+        { name: '새벽 3시 메이커', v: [104, 72, 120, 24, 240, 3120] },
+        { name: '일단 접었습니다', v: [26, 24, 96, 12, 60, 520] },
+        { name: '사이드 프로젝트', v: [52, 48, 24, 6, 84, 1248] }
       ],
       reviews: [
         { when: function (v) { return v.dawn >= 100; }, text: function (v) { return '새벽 3시의 나는 늘 천재였습니다. 아침 9시의 나는 기억이 없지만요.'; } },
@@ -84,17 +149,46 @@
       empties: ['웃음 (면세)', '의지 (할부)'],
       copy: '운동, 독서, 버틴 날까지 넣었습니다. 미룬 일도 청구했습니다.',
       items: [
-        { key: 'workout', label: '운동', unit: '회', min: 0, max: 365, step: 1, def: 96, price: 8000, item: '헬스장 회비 환산' },
-        { key: 'books', label: '독서', unit: '권', min: 0, max: 200, step: 1, def: 18, price: 16000, item: '책값' },
-        { key: 'postponed', label: '미룬 일', unit: '개', min: 0, max: 300, step: 1, def: 41, price: 12000, item: '미룬 일 보관료', unpaid: true },
-        { key: 'delivery', label: '배달 참기', unit: '회', min: 0, max: 200, step: 1, def: 24, price: 20000, item: '배달 참은 값' },
-        { key: 'endured', label: '버틴 날', unit: '일', min: 0, max: 366, step: 1, def: 231, price: 3000, item: '버틴 날 (대단함)' },
-        { key: 'sleep', label: '일찍 잔 날', unit: '일', min: 0, max: 366, step: 1, def: 58, price: 5000, item: '숙면 수당' }
+        { key: 'workout', label: '운동', unit: '회', price: 8000, item: '헬스장 회비 환산',
+          periods: [
+            { k: 'week', f: 52, min: 0, max: 7, step: 1 },
+            { k: 'month', f: 12, min: 0, max: 31, step: 1 },
+            { k: 'year', f: 1, min: 0, max: 365, step: 1 }
+          ], def: { p: 'week', v: 2 } },
+        { key: 'books', label: '독서', unit: '권', price: 16000, item: '책값',
+          periods: [
+            { k: 'month', f: 12, min: 0, max: 20, step: 1 },
+            { k: 'year', f: 1, min: 0, max: 200, step: 1 }
+          ], def: { p: 'month', v: 2 } },
+        { key: 'postponed', label: '미룬 일', unit: '개', price: 12000, item: '미룬 일 보관료', unpaid: true,
+          periods: [
+            { k: 'week', f: 52, min: 0, max: 20, step: 1 },
+            { k: 'month', f: 12, min: 0, max: 31, step: 1 },
+            { k: 'year', f: 1, min: 0, max: 300, step: 1 }
+          ], def: { p: 'month', v: 4 } },
+        { key: 'delivery', label: '배달 참기', unit: '회', price: 20000, item: '배달 참은 값',
+          periods: [
+            { k: 'week', f: 52, min: 0, max: 14, step: 1 },
+            { k: 'month', f: 12, min: 0, max: 31, step: 1 },
+            { k: 'year', f: 1, min: 0, max: 365, step: 1 }
+          ], def: { p: 'month', v: 2 } },
+        { key: 'endured', label: '버틴 날', unit: '일', price: 3000, item: '버틴 날 (대단함)',
+          periods: [
+            { k: 'week', f: 52, min: 0, max: 7, step: 1 },
+            { k: 'month', f: 12, min: 0, max: 31, step: 1 },
+            { k: 'year', f: 1, min: 0, max: 366, step: 1 }
+          ], def: { p: 'week', v: 5 } },
+        { key: 'sleep', label: '일찍 잔 날', unit: '일', price: 5000, item: '숙면 수당',
+          periods: [
+            { k: 'week', f: 52, min: 0, max: 7, step: 1 },
+            { k: 'month', f: 12, min: 0, max: 31, step: 1 },
+            { k: 'year', f: 1, min: 0, max: 366, step: 1 }
+          ], def: { p: 'week', v: 1 } }
       ],
       presets: [
-        { name: '운동만 합니다', v: [286, 6, 64, 4, 300, 30] },
-        { name: '미룸 장인', v: [24, 3, 142, 21, 190, 12] },
-        { name: '갓생 1년차', v: [96, 18, 41, 12, 231, 58] }
+        { name: '운동만 합니다', v: [312, 6, 96, 4, 312, 26] },
+        { name: '미룸 장인', v: [36, 3, 240, 24, 208, 12] },
+        { name: '갓생 1년짜', v: [104, 24, 48, 24, 260, 52] }
       ],
       reviews: [
         { when: function (v) { return v.postponed >= 100; }, text: function (v) { return '미룬 일이 ' + v.postponed + '개입니다. 내년의 나에게 잘 부탁한다고 메모해 뒀습니다.'; } },
@@ -119,30 +213,85 @@
 
   /* ---------------- state ---------------- */
 
-  var state = { mode: 'worker', values: [], name: '' };
+  var state = { mode: 'worker', values: [], periods: [], name: '' };
   var printing = false;
   var soundOn = true;
   var lastData = null;
 
+  /* item의 주기 설정 하나 찾기 */
+  function periodOf(item, k) {
+    for (var i = 0; i < item.periods.length; i++) {
+      if (item.periods[i].k === k) return item.periods[i];
+    }
+    return null;
+  }
+
+  function currentPeriod(i) {
+    var it = MODES[state.mode].items[i];
+    return periodOf(it, state.periods[i]) || it.periods[0];
+  }
+
+  /* 연간 수치(annual)를 그 항목에 가장 자연스러운 (주기, 횟수)로 되돌리기 */
+  function fromAnnual(item, annual) {
+    var anchor = item.periods.indexOf(periodOf(item, item.def.p));
+    if (anchor < 0) anchor = 0;
+    var best = null;
+    item.periods.forEach(function (p, idx) {
+      var n = Math.round(annual / p.f);
+      n = clamp(n, p.min, p.max);
+      var c = { k: p.k, n: n, exact: n * p.f === annual, err: Math.abs(annual - n * p.f), dist: Math.abs(idx - anchor) };
+      if (!best) { best = c; return; }
+      if (c.exact !== best.exact) { if (c.exact) best = c; return; }
+      if (c.err !== best.err) { if (c.err < best.err) best = c; return; }
+      if (c.dist < best.dist) best = c;
+    });
+    return best;
+  }
+
   function defaultsFor(mode) {
-    return MODES[mode].items.map(function (it) { return it.def; });
+    var items = MODES[mode].items;
+    return {
+      values: items.map(function (it) {
+        var p = periodOf(it, it.def.p) || it.periods[0];
+        return clamp(it.def.v, p.min, p.max) * p.f;
+      }),
+      periods: items.map(function (it) { return (periodOf(it, it.def.p) || it.periods[0]).k; })
+    };
+  }
+
+  function applyDefaults(mode) {
+    var d = defaultsFor(mode);
+    state.mode = mode;
+    state.values = d.values;
+    state.periods = d.periods;
   }
 
   function loadFromURL() {
     var q = new URLSearchParams(location.search);
     var m = q.get('m');
     var v = q.get('v');
+    var pp = q.get('p');
     var n = q.get('n');
     if (!m || MODE_KEYS.indexOf(m) < 0) return false;
-    state.mode = m;
+    applyDefaults(m);
     if (v) {
       var parts = v.split('-').map(function (x) { return parseInt(x, 10); });
+      var ps = pp ? pp.split('-') : [];
       state.values = MODES[m].items.map(function (it, i) {
-        var val = isFinite(parts[i]) ? parts[i] : it.def;
-        return clamp(val, it.min, it.max);
+        var annual = isFinite(parts[i]) ? parts[i] : state.values[i];
+        var pk = ps[i] && periodOf(it, ps[i]) ? ps[i] : null;
+        if (!pk) {
+          var fit = fromAnnual(it, annual);
+          return fit.n * periodOf(it, fit.k).f;
+        }
+        var p = periodOf(it, pk);
+        return clamp(Math.round(annual / p.f), p.min, p.max) * p.f;
       });
-    } else {
-      state.values = defaultsFor(m);
+      state.periods = MODES[m].items.map(function (it, i) {
+        var pk = ps[i] && periodOf(it, ps[i]) ? ps[i] : null;
+        if (pk) return pk;
+        return fromAnnual(it, state.values[i]).k;
+      });
     }
     if (n) { state.name = n.slice(0, 12); }
     return true;
@@ -155,6 +304,7 @@
     u.search = '';
     u.searchParams.set('m', state.mode);
     u.searchParams.set('v', state.values.join('-'));
+    u.searchParams.set('p', state.periods.join('-'));
     if (state.name.trim()) u.searchParams.set('n', state.name.trim());
     return u.toString();
   }
@@ -307,6 +457,24 @@
   var presetsEl = $('#presets');
   var nameInput = $('#nameInput');
 
+  function countOf(i) {
+    var p = currentPeriod(i);
+    return Math.round(state.values[i] / p.f);
+  }
+
+  function annualNote(i) {
+    var it = MODES[state.mode].items[i];
+    var p = currentPeriod(i);
+    if (p.k === 'year') return '';
+    return '연 ' + fmt(state.values[i]) + it.unit;
+  }
+
+  function position(i) {
+    var p = currentPeriod(i);
+    var span = p.max - p.min;
+    return span > 0 ? (countOf(i) - p.min) / span : 0;
+  }
+
   function renderControls(full) {
     var mode = MODES[state.mode];
     $$('.mode').forEach(function (b) {
@@ -315,16 +483,24 @@
 
     if (full) {
       slidersEl.innerHTML = mode.items.map(function (it, i) {
-        var v = state.values[i];
-        var p = (v - it.min) / (it.max - it.min);
+        var p = currentPeriod(i);
+        var n = countOf(i);
+        var seg = it.periods.map(function (pp) {
+          var on = state.periods[i] === pp.k;
+          return '<button class="seg-btn" type="button" data-i="' + i + '" data-p="' + pp.k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + PERIODS[pp.k].label + '</button>';
+        }).join('');
         return '' +
           '<div class="slider">' +
             '<div class="slider-top">' +
               '<span class="slider-name">' + it.label + '</span>' +
-              '<span class="slider-val"><b data-val="' + i + '">' + fmt(v) + '</b><span>' + it.unit + '</span></span>' +
+              '<span class="slider-val"><b data-val="' + i + '">' + fmt(n) + '</b><span data-unit="' + i + '">' + (p.unit || it.unit) + '</span></span>' +
             '</div>' +
-            '<input type="range" min="' + it.min + '" max="' + it.max + '" step="' + it.step + '" value="' + v + '" ' +
-              'data-i="' + i + '" aria-label="' + it.label + '" style="--p:' + p.toFixed(4) + '">' +
+            '<div class="slider-sub">' +
+              '<div class="seg" role="group" aria-label="' + it.label + ' 주기">' + seg + '</div>' +
+              '<span class="slider-year" data-year="' + i + '">' + annualNote(i) + '</span>' +
+            '</div>' +
+            '<input type="range" min="' + p.min + '" max="' + p.max + '" step="' + p.step + '" value="' + n + '" ' +
+              'data-i="' + i + '" aria-label="' + it.label + ' 횟수" style="--p:' + position(i).toFixed(4) + '">' +
           '</div>';
       }).join('');
 
@@ -333,20 +509,33 @@
       }).join('');
     } else {
       mode.items.forEach(function (it, i) {
-        var v = state.values[i];
-        var p = (v - it.min) / (it.max - it.min);
+        var p = currentPeriod(i);
+        var n = countOf(i);
         var valEl = slidersEl.querySelector('[data-val="' + i + '"]');
+        var unitEl = slidersEl.querySelector('[data-unit="' + i + '"]');
+        var yearEl = slidersEl.querySelector('[data-year="' + i + '"]');
         var rng = slidersEl.querySelector('input[data-i="' + i + '"]');
-        if (valEl) valEl.textContent = fmt(v);
-        if (rng) { rng.value = v; rng.style.setProperty('--p', p.toFixed(4)); }
+        if (valEl) valEl.textContent = fmt(n);
+        if (unitEl) unitEl.textContent = p.unit || it.unit;
+        if (yearEl) yearEl.textContent = annualNote(i);
+        if (rng) { rng.value = n; rng.style.setProperty('--p', position(i).toFixed(4)); }
       });
     }
   }
 
   function setMode(mode) {
     if (MODES[mode] === undefined) return;
-    state.mode = mode;
-    state.values = defaultsFor(mode);
+    applyDefaults(mode);
+    renderControls(true);
+  }
+
+  function setPeriod(i, k) {
+    var it = MODES[state.mode].items[i];
+    var p = periodOf(it, k);
+    if (!p) return;
+    var n = clamp(Math.round(state.values[i] / p.f), p.min, p.max);
+    state.periods[i] = k;
+    state.values[i] = n * p.f;
     renderControls(true);
   }
 
@@ -354,12 +543,14 @@
     var el = e.target;
     if (!el.matches('input[type="range"]')) return;
     var i = +el.getAttribute('data-i');
-    var it = MODES[state.mode].items[i];
-    var v = +el.value;
-    state.values[i] = v;
-    el.style.setProperty('--p', ((v - it.min) / (it.max - it.min)).toFixed(4));
+    var p = currentPeriod(i);
+    var n = +el.value;
+    state.values[i] = n * p.f;
+    el.style.setProperty('--p', ((n - p.min) / (p.max - p.min || 1)).toFixed(4));
     var valEl = slidersEl.querySelector('[data-val="' + i + '"]');
-    if (valEl) valEl.textContent = fmt(v);
+    if (valEl) valEl.textContent = fmt(n);
+    var yearEl = slidersEl.querySelector('[data-year="' + i + '"]');
+    if (yearEl) yearEl.textContent = annualNote(i);
   }
 
   /* ---------------- render: paper ---------------- */
@@ -1186,13 +1377,25 @@
     var modeBtn = e.target.closest ? e.target.closest('.mode') : null;
     if (modeBtn) { setMode(modeBtn.getAttribute('data-mode')); return; }
 
+    var segBtn = e.target.closest ? e.target.closest('.seg-btn') : null;
+    if (segBtn) {
+      setPeriod(+segBtn.getAttribute('data-i'), segBtn.getAttribute('data-p'));
+      return;
+    }
+
     var chip = e.target.closest ? e.target.closest('.chip') : null;
     if (chip) {
       var p = MODES[state.mode].presets[+chip.getAttribute('data-preset')];
       if (p) {
         var items = MODES[state.mode].items;
-        state.values = p.v.map(function (v, i) { return clamp(v, items[i].min, items[i].max); });
-        renderControls(false);
+        p.v.forEach(function (annual, i) {
+          var it = items[i];
+          var fit = fromAnnual(it, annual);
+          var pp = periodOf(it, fit.k);
+          state.periods[i] = fit.k;
+          state.values[i] = fit.n * pp.f;
+        });
+        renderControls(true);
       }
       return;
     }
@@ -1250,7 +1453,7 @@
 
     var fromURL = loadFromURL();
     if (!fromURL) {
-      state.values = defaultsFor('worker');
+      applyDefaults('worker');
     }
     if (state.name) nameInput.value = state.name;
 
@@ -1261,7 +1464,7 @@
       $('#myOwnBtn').addEventListener('click', function () {
         state.name = '';
         nameInput.value = '';
-        state.values = defaultsFor(state.mode);
+        applyDefaults(state.mode);
         renderControls(true);
         $('#sharedNote').classList.remove('show');
         history.replaceState(null, '', location.pathname);

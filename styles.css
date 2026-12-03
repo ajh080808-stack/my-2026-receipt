@@ -142,12 +142,28 @@ h1.title{
 /* ---------- sliders ---------- */
 .sliders{margin-top:30px;border-top:1px solid var(--line-soft)}
 .slider{padding:15px 0 13px;border-bottom:1px solid var(--line-soft)}
-.slider-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:11px}
+.slider-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:9px}
 .slider-name{font-size:14px;font-weight:520;color:#dedcd4;letter-spacing:-.01em}
 .slider-name i{font-style:normal;font-size:11px;color:var(--text-mut);margin-left:7px;font-weight:400}
 .slider-val{display:flex;align-items:baseline;gap:3px;font-family:var(--mono);font-variant-numeric:tabular-nums}
 .slider-val b{font-size:16px;font-weight:500;letter-spacing:-.02em}
 .slider-val span{font-size:10px;color:var(--text-mut)}
+
+/* 주기 토글 */
+.slider-sub{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;min-height:25px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.seg-btn{
+  height:25px;padding:0 9px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;
+  color:var(--text-mut);transition:color .16s,background .16s;
+}
+.seg-btn + .seg-btn{border-left:1px solid var(--line)}
+.seg-btn:hover{color:var(--text);background:#151517}
+.seg-btn[aria-pressed="true"]{background:rgba(241,240,235,.1);color:var(--text)}
+.seg-btn[aria-pressed="true"]:hover{background:rgba(241,240,235,.14)}
+.slider-year{
+  font-family:var(--mono);font-size:10.5px;color:var(--text-mut);letter-spacing:.01em;
+  white-space:nowrap;font-variant-numeric:tabular-nums;
+}
 
 input[type="range"]{
   -webkit-appearance:none;appearance:none;
@@ -536,6 +552,8 @@ input[type="range"]::-moz-range-thumb{
   .slider{padding:13px 0 11px}
   .slider-name{font-size:13px}
   .slider-val b{font-size:15px}
+  .seg-btn{height:28px;padding:0 10px;font-size:11.5px}
+  .slider-year{font-size:10px}
   .print-wrap{margin-top:26px;bottom:10px}
   .btn-print{height:54px;font-size:15px}
   .paper{padding:22px 18px 76px}
