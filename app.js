@@ -18,27 +18,29 @@
       name: '직장인',
       en: 'OFFICE',
       card: '내 체력과 멘탈, 일시불',
+      stamp: '생존확인',
+      empties: ['웃음 (면세)', '월급 (스침)'],
       copy: '야근, 커피, 회식까지 다 넣었습니다. 빠진 건 월급뿐입니다.',
       items: [
         { key: 'overtime', label: '야근', unit: '회', min: 0, max: 180, step: 1, def: 47, price: 12000, item: '야근 수당 미지급분', unpaid: true },
         { key: 'coffee', label: '커피', unit: '잔', min: 0, max: 900, step: 1, def: 412, price: 4500, item: '커피 수혈비' },
         { key: 'dinner', label: '회식', unit: '회', min: 0, max: 60, step: 1, def: 21, price: 38000, item: '회식 참석비' },
-        { key: 'held', label: '참은 일', unit: '회', min: 0, max: 300, step: 1, def: 96, price: 8000, item: '감정 노동비' },
+        { key: 'quit', label: '퇴사 충동', unit: '회', min: 0, max: 200, step: 1, def: 96, price: 5000, item: '퇴사 충동 인내비' },
         { key: 'commute', label: '출근', unit: '회', min: 0, max: 260, step: 1, def: 231, price: 3000, item: '출근 교통비' },
         { key: 'praise', label: '칭찬', unit: '회', min: 0, max: 40, step: 1, def: 3, price: 30000, item: '상사 칭찬 (귀함)' }
       ],
       presets: [
-        { name: '야근 제조기', v: [132, 780, 34, 210, 248, 1] },
+        { name: '야근 제조기', v: [132, 780, 34, 180, 248, 1] },
         { name: '칼퇴 요정', v: [2, 96, 6, 21, 231, 12] },
         { name: '평범한 회사원', v: [47, 412, 21, 96, 231, 3] }
       ],
       reviews: [
         { when: function (v) { return v.overtime >= 90; }, text: function (v) { return '야근이 이제 취미인 줄 알았는데, 어느새 특기가 됐습니다. ' + v.overtime + '회면 충분히 자격이 있습니다.'; } },
         { when: function (v) { return v.coffee >= 400; }, text: function (v) { return '몸속에 커피가 40퍼센트쯤 흐릅니다. 나머지는 한숨이고요.'; } },
-        { when: function (v) { return v.held >= 100; }, text: function (v) { return '올해 참은 일이 ' + v.held + '번입니다. 이 정도면 상을 주면 됩니다. 상금은 제가 받겠습니다.'; } },
+        { when: function (v) { return v.quit >= 100; }, text: function (v) { return '퇴사 충동이 ' + v.quit + '번입니다. 한 번만 진짜였어도 지금쯤 다른 데 있겠네요.'; } },
         { when: function (v) { return v.dinner >= 28; }, text: function (v) { return '회식은 ' + v.dinner + '번, 기억은 3번. 나머지는 다음 날 아침에 알았습니다.'; } },
         { when: function (v) { return v.praise <= 2; }, text: function (v) { return '칭찬은 세 번 들었는데 그중 두 번은 제가 했습니다. 나머지 한 번은 헷갈립니다.'; } },
-        { when: function (v) { return v.overtime <= 5 && v.coffee <= 150; }, text: function (v) { return '야근도 커피도 적은 한 해였습니다. 대신 칼퇴를 아주 열심히 했습니다.'; } },
+        { when: function (v) { return v.overtime <= 5 && v.coffee <= 150; }, text: function () { return '야근도 커피도 적은 한 해였습니다. 대신 칼퇴를 아주 열심히 했습니다.'; } },
         { when: function () { return true; }, text: function () { return '회사는 그대로인데 나만 조금 닳았습니다. 그래도 1년을 채웠습니다.'; } }
       ]
     },
@@ -47,9 +49,11 @@
       name: 'AI 메이커',
       en: 'BUILDER',
       card: '내 수면과 카드값, 일시불',
+      stamp: '배포완료',
+      empties: ['웃음 (면세)', '수익 (미정)'],
       copy: '새벽 작업과 AI 구독료까지 넣었습니다. 수익 칸은 아직 비어 있습니다.',
       items: [
-        { key: 'dawn', label: '새벽 작업', unit: '회', min: 0, max: 250, step: 1, def: 38, price: 15000, item: '새벽 코딩 수면 부족비' },
+        { key: 'dawn', label: '새벽 코딩', unit: '회', min: 0, max: 250, step: 1, def: 38, price: 15000, item: '새벽 코딩 수면 부족비' },
         { key: 'sub', label: 'AI 구독', unit: '개', min: 0, max: 12, step: 1, def: 4, price: 264000, item: 'AI 구독료 12개월', unpaid: true },
         { key: 'killed', label: '접은 아이디어', unit: '개', min: 0, max: 300, step: 1, def: 27, price: 30000, item: '접은 아이디어 기회비용' },
         { key: 'shipped', label: '올린 프로젝트', unit: '개', min: 0, max: 60, step: 1, def: 6, price: 10000, item: '프로젝트 서버비' },
@@ -76,12 +80,14 @@
       name: '갓생러',
       en: 'DAILY',
       card: '내 의지와 알람, 일시불',
+      stamp: '갓생인증',
+      empties: ['웃음 (면세)', '의지 (할부)'],
       copy: '운동, 독서, 버틴 날까지 넣었습니다. 미룬 일도 청구했습니다.',
       items: [
         { key: 'workout', label: '운동', unit: '회', min: 0, max: 365, step: 1, def: 96, price: 8000, item: '헬스장 회비 환산' },
         { key: 'books', label: '독서', unit: '권', min: 0, max: 200, step: 1, def: 18, price: 16000, item: '책값' },
         { key: 'postponed', label: '미룬 일', unit: '개', min: 0, max: 300, step: 1, def: 41, price: 12000, item: '미룬 일 보관료', unpaid: true },
-        { key: 'bought', label: '산 것', unit: '개', min: 0, max: 100, step: 1, def: 12, price: 29000, item: '자기계발템' },
+        { key: 'delivery', label: '배달 참기', unit: '회', min: 0, max: 200, step: 1, def: 24, price: 20000, item: '배달 참은 값' },
         { key: 'endured', label: '버틴 날', unit: '일', min: 0, max: 366, step: 1, def: 231, price: 3000, item: '버틴 날 (대단함)' },
         { key: 'sleep', label: '일찍 잔 날', unit: '일', min: 0, max: 366, step: 1, def: 58, price: 5000, item: '숙면 수당' }
       ],
@@ -94,7 +100,7 @@
         { when: function (v) { return v.postponed >= 100; }, text: function (v) { return '미룬 일이 ' + v.postponed + '개입니다. 내년의 나에게 잘 부탁한다고 메모해 뒀습니다.'; } },
         { when: function (v) { return v.workout >= 200; }, text: function (v) { return '운동 ' + v.workout + '회. 헬스장 사장님이 이제 이름을 외웁니다.'; } },
         { when: function (v) { return v.books >= 40; }, text: function (v) { return '책은 ' + v.books + '권 읽고 두 배로 샀습니다. 서재가 제일 열심히 일했습니다.'; } },
-        { when: function (v) { return v.bought >= 40; }, text: function (v) { return '자기계발템을 ' + v.bought + '개 샀습니다. 자기계발은 그다음 문제입니다.'; } },
+        { when: function (v) { return v.delivery >= 50; }, text: function (v) { return '배달 앱을 ' + v.delivery + '번 참았습니다. 요리 실력이 늘었어야 하는데 라면만 늘었습니다.'; } },
         { when: function (v) { return v.endured >= 300; }, text: function (v) { return '1년 중 ' + v.endured + '일을 버텼습니다. 나머지는 누워서 버텼습니다.'; } },
         { when: function (v) { return v.sleep >= 150; }, text: function (v) { return '일찍 잔 날이 ' + v.sleep + '일입니다. 올해 제일 큰 성과일지도 모릅니다.'; } },
         { when: function () { return true; }, text: function () { return '완벽하진 않았지만 1년을 채웠습니다. 이 정도면 충분히 갓생입니다.'; } }
@@ -105,8 +111,8 @@
   var MODE_KEYS = ['worker', 'maker', 'grower'];
   var VOTE_COPY = [
     '웃었으면 한 표만. 영수증은 다시 뽑을 수 있습니다.',
-    '이 영수증이 마음에 들었다면, 선봄에서 한 표 부탁합니다.',
-    '친구 영수증도 뽑아주고, 시간 되면 한 표만 눌러주세요.'
+    '내 올해 고생 견적 나왔습니다. 볼만했으면 한 표만 눌러주세요.',
+    '친구 영수증도 뽑아주고, 시간 되면 한 표만 부탁합니다.'
   ];
 
   var SITE_URL = location.origin + location.pathname;
@@ -206,6 +212,8 @@
       modeName: mode.name,
       modeEn: mode.en,
       card: mode.card,
+      stamp: mode.stamp,
+      empties: mode.empties,
       copy: mode.copy,
       customer: (state.name.trim() || '2026 생존자'),
       serial: makeSerial(stamp.d),
@@ -312,7 +320,7 @@
         return '' +
           '<div class="slider">' +
             '<div class="slider-top">' +
-              '<span class="slider-name">' + it.label + '<i>' + it.unit + '</i></span>' +
+              '<span class="slider-name">' + it.label + '</span>' +
               '<span class="slider-val"><b data-val="' + i + '">' + fmt(v) + '</b><span>' + it.unit + '</span></span>' +
             '</div>' +
             '<input type="range" min="' + it.min + '" max="' + it.max + '" step="' + it.step + '" value="' + v + '" ' +
@@ -394,8 +402,8 @@
       '<ul class="r-items">' + rows + '</ul>' +
       '<div class="rule"></div>' +
       '<div class="r-sum"><span>소계</span><span>' + fmt(d.subtotal) + '</span></div>' +
-      '<div class="r-sum muted"><span>웃음 (면세)</span><span>0</span></div>' +
-      '<div class="r-sum muted"><span>눈치 (봉사료)</span><span>0</span></div>' +
+      '<div class="r-sum muted"><span>' + d.empties[0] + '</span><span>0</span></div>' +
+      '<div class="r-sum muted"><span>' + d.empties[1] + '</span><span>0</span></div>' +
       '<div class="r-total"><span class="k">올해의 고생 총액</span><span class="v">' + fmt(d.total) + '<small>원</small></span></div>' +
       '<div class="rule dash"></div>' +
       '<dl class="r-pay">' +
@@ -411,7 +419,7 @@
       '</div>' +
       '<p class="r-thanks">올해도 수고하셨습니다.</p>' +
       '<p class="r-fine">본 영수증은 세금 계산서가 아닙니다.<br>환불은 2027년 1월 1일에 다시 시작됩니다.</p>' +
-      '<div class="r-stamp"><span class="st-top">2026</span><span class="st-main">수고했음</span><span class="st-bot">확인</span></div>' +
+      '<div class="r-stamp"><span class="st-top">2026</span><span class="st-main">' + d.stamp + '</span><span class="st-bot">확인</span></div>' +
       tearSVG();
   }
 
@@ -580,6 +588,8 @@
           return;
         }
         printing = true;
+        var unit = $('.print-unit');
+        if (unit) unit.classList.add('printing');
         paperClip.classList.add('printing');
         stageStatus.textContent = '출력 중';
         stageLed.className = 'led on';
@@ -598,6 +608,8 @@
   function finishPrint(d) {
     printing = false;
     clearTimeout(printTimer);
+    var unit = $('.print-unit');
+    if (unit) unit.classList.remove('printing');
     paperClip.classList.remove('printing');
     stageStatus.textContent = '출력 완료';
     stageLed.className = 'led';
@@ -841,8 +853,8 @@
       cursor += faint ? 17 : 19;
     }
     sumRow('소계', fmt(d.subtotal));
-    sumRow('웃음 (면세)', '0', true);
-    sumRow('눈치 (봉사료)', '0', true);
+    sumRow(d.empties[0], '0', true);
+    sumRow(d.empties[1], '0', true);
 
     // ---- total
     cursor += 6;
@@ -941,9 +953,39 @@
     cursor += 12;
     ctx.fillText('환불은 2027년 1월 1일에 다시 시작됩니다.', cx, cursor);
     ctx.textAlign = 'left';
-    cursor += 30;
+    cursor += 26;
+
+    // ---- stamp
+    drawStamp(ctx, right - 36, cursor + 30, 36, d.stamp);
+    cursor += 62;
 
     return cursor - y + 12;
+  }
+
+  function drawStamp(ctx, cx, cy, r, text) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-11 * Math.PI / 180);
+    ctx.globalAlpha = 0.82;
+    ctx.strokeStyle = COL.accent;
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.lineWidth = 0.9;
+    ctx.beginPath();
+    ctx.arc(0, 0, r - 4.5, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = COL.accent;
+    ctx.textAlign = 'center';
+    ctx.font = mono(400, 6.5);
+    drawTracked(ctx, '2026', 0, -r + 13, 1.2, 'center');
+    ctx.font = sans(800, 12);
+    ctx.fillText(text, 0, 4);
+    ctx.font = mono(400, 5.5);
+    drawTracked(ctx, '확인', 0, r - 5, 1, 'center');
+    ctx.restore();
+    ctx.textAlign = 'left';
   }
 
   function paperPath(ctx, x, y, w, h) {
@@ -1122,7 +1164,11 @@
     var chip = e.target.closest ? e.target.closest('.chip') : null;
     if (chip) {
       var p = MODES[state.mode].presets[+chip.getAttribute('data-preset')];
-      if (p) { state.values = p.v.slice(); renderControls(false); }
+      if (p) {
+        var items = MODES[state.mode].items;
+        state.values = p.v.map(function (v, i) { return clamp(v, items[i].min, items[i].max); });
+        renderControls(false);
+      }
       return;
     }
   });
