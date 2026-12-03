@@ -532,7 +532,9 @@
     var it = MODES[state.mode].items[i];
     var p = periodOf(it, k);
     if (!p) return;
-    var n = clamp(Math.round(state.values[i] / p.f), p.min, p.max);
+    var n = Math.round(state.values[i] / p.f);
+    if (n === 0 && state.values[i] > 0) n = 1;
+    n = clamp(n, p.min, p.max);
     state.periods[i] = k;
     state.values[i] = n * p.f;
     renderControls(true);
