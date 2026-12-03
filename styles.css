@@ -238,7 +238,7 @@ input[type="range"]::-moz-range-thumb{
   box-shadow:0 10px 26px rgba(0,0,0,.8);
   z-index:0;
 }
-.printer-face{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-bottom:20px}
+.printer-face{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-bottom:52px}
 .printer-row{display:flex;flex-direction:column;gap:7px}
 .printer-brand{
   font-family:var(--mono);font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:#5c5c60;
@@ -256,14 +256,18 @@ input[type="range"]::-moz-range-thumb{
 }
 .printer-tongue{
   position:absolute;left:50%;transform:translateX(-50%);
-  top:0;width:78%;height:26px;
-  background:linear-gradient(180deg,#f2efe7 0%,#eae5d8 70%,#e3ddcd 100%);
+  bottom:-14px;width:86%;height:70px;z-index:3;
+  background:linear-gradient(180deg,#f4f1e8 0%,#ece7da 62%,#e3ddcd 100%);
   border-radius:0 0 1px 1px;
-  box-shadow:0 -3px 7px rgba(0,0,0,.55) inset,0 14px 24px -14px rgba(0,0,0,.95);
+  box-shadow:0 -1px 0 rgba(0,0,0,.4),0 20px 32px -18px rgba(0,0,0,.95);
+}
+.printer-tongue::before{
+  content:"";position:absolute;left:-3px;right:-3px;top:-4px;height:7px;
+  background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,0));
 }
 .printer-tongue::after{
-  content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;
-  background:rgba(0,0,0,.18);filter:blur(1px);
+  content:"";position:absolute;left:0;right:0;bottom:0;height:40px;
+  background:linear-gradient(180deg,rgba(180,170,145,0),rgba(180,170,145,.18));
 }
 .led-row{display:flex;align-items:center;gap:7px;margin-top:16px}
 .led{width:6px;height:6px;border-radius:50%;background:#3a3a3e;box-shadow:inset 0 1px 1px rgba(0,0,0,.8)}
