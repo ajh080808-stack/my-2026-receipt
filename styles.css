@@ -324,8 +324,8 @@ input[type="range"]::-moz-range-thumb{
 }
 .stage-status .led{width:5px;height:5px}
 .stage-body{
-  max-width:1120px;margin:0 auto;padding:40px 32px 96px;
-  display:grid;grid-template-columns:392px minmax(0,1fr);gap:72px;align-items:start;
+  max-width:1010px;margin:0 auto;padding:40px 32px 96px;
+  display:grid;grid-template-columns:392px minmax(0,408px);gap:88px;align-items:start;justify-content:center;
 }
 
 /* printer in stage */
@@ -451,7 +451,7 @@ input[type="range"]::-moz-range-thumb{
 .stage-headline span{display:block;margin-top:8px;font-family:var(--mono);font-size:.9em;font-weight:500;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--text)}
 .stage-copy{margin-top:12px;font-size:13.5px;line-height:1.72;color:var(--text-dim);max-width:38ch}
 
-.actions{margin-top:30px;display:grid;gap:9px;max-width:340px}
+.actions{margin-top:30px;display:grid;gap:9px}
 .btn{
   height:50px;border-radius:6px;display:flex;align-items:center;justify-content:center;gap:9px;
   font-size:14px;font-weight:600;letter-spacing:-.015em;
@@ -469,7 +469,7 @@ input[type="range"]::-moz-range-thumb{
 .share-hint{margin-top:14px;font-family:var(--mono);font-size:10px;line-height:1.9;color:#55554f;letter-spacing:.02em}
 
 .vote{
-  margin-top:38px;padding-top:20px;border-top:1px solid var(--line-soft);max-width:340px;
+  margin-top:38px;padding-top:20px;border-top:1px solid var(--line-soft);
 }
 .vote p{font-size:12.5px;line-height:1.7;color:var(--text-dim);word-break:keep-all}
 .vote a{
