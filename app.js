@@ -291,14 +291,14 @@
   /* ---------------- tear edge ---------------- */
 
   function tearSVG() {
-    var w = 100, teeth = 34, step = w / teeth;
+    var w = 100, teeth = 84, step = w / teeth;
     var d = 'M0 0 H' + w;
     for (var i = teeth; i >= 0; i--) {
       var x = (i * step).toFixed(2);
-      var y = (i % 2 === 0) ? 0 : 8;
+      var y = (i % 2 === 0) ? 0 : 6;
       d += ' L' + x + ' ' + y;
     }
-    return '<svg class="paper-edge" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path d="' + d + '" fill="#f4f1e8"/></svg>';
+    return '<svg class="paper-edge" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><path d="' + d + '" fill="#f4f1e8"/></svg>';
   }
 
   /* ---------------- render: controls ---------------- */
@@ -623,13 +623,14 @@
     try { history.replaceState(null, '', shareURL()); } catch (e) {}
 
     // on a phone, nudge the view so the buttons are visible
-    setTimeout(function () {
-      var r = paperClip.getBoundingClientRect();
-      if (r.bottom > window.innerHeight - 120) {
-        var target = stage.scrollTop + (r.bottom - window.innerHeight) + 150;
+    if (window.innerWidth <= 980) {
+      setTimeout(function () {
+        var side = stageSide.getBoundingClientRect();
+        if (side.top < window.innerHeight - 60) return;
+        var target = stage.scrollTop + side.top - 72;
         stage.scrollTo({ top: Math.max(0, target), behavior: reduced ? 'auto' : 'smooth' });
-      }
-    }, 260);
+      }, 320);
+    }
   }
 
   function closeStage() {
