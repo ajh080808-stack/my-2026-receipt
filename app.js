@@ -272,7 +272,7 @@
 
   function qrSVG(text) {
     try {
-      var qr = qrcode(0, 'M');
+      var qr = qrcode(0, 'L');
       qr.addData(text, 'Byte');
       qr.make();
       var n = qr.getModuleCount();
@@ -754,14 +754,25 @@
     accent: '#c0402a'
   };
 
-  // draws the receipt content inside (x,y,w); returns the height used
+  /* 캔버스는 화면과 같은 비율로 그립니다. 기준 폭 337px(종이 폭)에 화면 CSS 값을 그대로 쓰고,
+     최종 폭에 맞춰 한 번에 확대합니다. 그래야 저장한 이미지가 화면과 똑같이 나옵니다. */
+  var DW = 337;
+
   function drawContent(ctx, x, y, w, d) {
-    var padX = Math.round(w * 0.078);
-    var cx = x + w / 2;
-    var left = x + padX;
-    var right = x + w - padX;
+    var k = w / DW;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(k, k);
+
+    var padX = 22;
+    var cx = DW / 2;
+    var left = padX;
+    var right = DW - padX;
     var innerW = right - left;
-    var cursor = y + 40;
+    var cursor = 26;
+
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'left';
 
     function hair(yy, alpha) {
       ctx.save();
@@ -775,17 +786,15 @@
     }
 
     // ---- head
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = COL.ink;
-    ctx.font = sans(760, 34);
+    ctx.font = sans(760, 17);
     ctx.textAlign = 'center';
-    ctx.fillText('2026 내 영수증', cx, cursor + 10);
+    ctx.fillText('2026 내 영수증', cx, cursor + 12);
     cursor += 30;
     ctx.fillStyle = COL.mut;
-    ctx.font = mono(400, 10);
-    drawTracked(ctx, '올해의 고생 결산서', cx, cursor + 8, 3, 'center');
-    cursor += 26;
+    ctx.font = mono(400, 8.5);
+    drawTracked(ctx, '올해의 고생 결산서', cx, cursor, 2, 'center');
+    cursor += 22;
 
     // ---- meta
     var rows = [
@@ -794,93 +803,95 @@
       ['고객명', d.customer],
       ['업종', d.modeName]
     ];
-    ctx.textAlign = 'left';
     rows.forEach(function (r) {
-      cursor += 24;
+      cursor += 14;
       ctx.fillStyle = COL.mut;
-      ctx.font = mono(400, 10);
+      ctx.font = mono(400, 9);
+      ctx.textAlign = 'left';
       ctx.fillText(r[0], left, cursor);
-      ctx.font = mono(400, 11.5);
       ctx.fillStyle = COL.soft;
+      ctx.font = mono(400, 10);
       ctx.textAlign = 'right';
       ctx.fillText(r[1], right, cursor);
       ctx.textAlign = 'left';
+      cursor += 1;
     });
 
-    cursor += 18;
-    hair(cursor, 0.24);
-    cursor += 18;
+    cursor += 15;
+    hair(cursor, 0.26);
+    cursor += 15;
 
     // ---- table head
     ctx.fillStyle = COL.mut;
-    ctx.font = mono(400, 9.5);
+    ctx.font = mono(400, 8.5);
     ctx.textAlign = 'left';
-    drawTracked(ctx, '품목', left, cursor, 1.6);
+    drawTracked(ctx, '품목', left, cursor, 1.2);
     ctx.textAlign = 'right';
-    drawTracked(ctx, '금액 (원)', right, cursor, 1.6, 'right');
+    drawTracked(ctx, '금액 (원)', right, cursor, 1.2, 'right');
     ctx.textAlign = 'left';
-    cursor += 18;
+    cursor += 12;
 
     // ---- items
     d.items.forEach(function (it) {
+      cursor += 13;
       ctx.fillStyle = COL.ink;
-      ctx.font = sans(600, 14);
+      ctx.font = sans(560, 12);
       ctx.textAlign = 'left';
       ctx.fillText(it.name, left, cursor);
-      ctx.font = mono(500, 13);
+      ctx.font = mono(500, 12);
       ctx.textAlign = 'right';
       ctx.fillText(fmt(it.amount), right, cursor);
       ctx.textAlign = 'left';
-      cursor += 15;
+      cursor += 12;
       ctx.fillStyle = COL.mut;
-      ctx.font = mono(400, 10);
+      ctx.font = mono(400, 9);
       ctx.fillText(fmt(it.qty) + it.unit + ' x ' + fmt(it.price), left, cursor);
-      cursor += 20;
+      cursor += 4;
     });
 
-    cursor -= 4;
+    cursor += 10;
     hair(cursor, 0.16);
-    cursor += 20;
+    cursor += 14;
 
     // ---- sums
-    function sumRow(k, v, faint) {
-      ctx.font = mono(400, faint ? 10.5 : 11.5);
+    function sumRow(kk, vv, faint) {
+      ctx.font = mono(400, faint ? 9.5 : 10.5);
       ctx.fillStyle = faint ? COL.mut : COL.soft;
       ctx.textAlign = 'left';
-      ctx.fillText(k, left, cursor);
+      ctx.fillText(kk, left, cursor);
       ctx.textAlign = 'right';
-      ctx.fillText(v, right, cursor);
+      ctx.fillText(vv, right, cursor);
       ctx.textAlign = 'left';
-      cursor += faint ? 17 : 19;
+      cursor += faint ? 13 : 15;
     }
+    cursor -= 8;
     sumRow('소계', fmt(d.subtotal));
     sumRow(d.empties[0], '0', true);
     sumRow(d.empties[1], '0', true);
 
     // ---- total
-    cursor += 6;
-    ctx.strokeStyle = 'rgba(22,22,26,.55)';
-    ctx.lineWidth = 1.6;
+    cursor += 4;
+    ctx.strokeStyle = 'rgba(22,22,26,.6)';
+    ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(left, cursor + 0.5);
     ctx.lineTo(right, cursor + 0.5);
     ctx.stroke();
-    cursor += 24;
+    cursor += 18;
     ctx.fillStyle = COL.ink;
-    ctx.font = sans(700, 14);
+    ctx.font = sans(700, 11.5);
     ctx.textAlign = 'left';
     ctx.fillText('올해의 고생 총액', left, cursor);
-    ctx.font = mono(600, 27);
+    ctx.font = mono(600, 21);
     ctx.textAlign = 'right';
-    var amountW = ctx.measureText(fmt(d.total)).width;
-    ctx.fillText(fmt(d.total), right - 12, cursor + 2);
-    ctx.font = mono(500, 12);
-    ctx.fillText('원', right, cursor + 2);
+    ctx.fillText(fmt(d.total), right - 11, cursor + 1);
+    ctx.font = mono(500, 11);
+    ctx.fillText('원', right, cursor + 1);
     ctx.textAlign = 'left';
-    cursor += 22;
+    cursor += 14;
 
-    hair(cursor, 0.24);
-    cursor += 20;
+    hair(cursor, 0.26);
+    cursor += 16;
 
     // ---- payment
     var pays = [
@@ -889,102 +900,96 @@
       ['받을 날', '아직 없음']
     ];
     pays.forEach(function (p) {
+      cursor += 12;
       ctx.fillStyle = COL.mut;
-      ctx.font = mono(400, 9);
+      ctx.font = mono(400, 8.5);
       ctx.textAlign = 'left';
       ctx.fillText(p[0], left, cursor);
       ctx.fillStyle = COL.soft;
-      ctx.font = sans(400, 11.5);
+      ctx.font = sans(400, 10.5);
       ctx.textAlign = 'right';
       ctx.fillText(p[1], right, cursor);
       ctx.textAlign = 'left';
-      cursor += 18;
+      cursor += 2;
     });
 
-    cursor += 4;
+    cursor += 12;
     hair(cursor, 0.16);
-    cursor += 22;
+    cursor += 17;
 
     // ---- review
     ctx.fillStyle = COL.mut;
-    ctx.font = mono(400, 9);
-    drawTracked(ctx, '한 줄 평', left, cursor, 1.6);
-    cursor += 20;
+    ctx.font = mono(400, 8.5);
+    drawTracked(ctx, '한 줄 평', left, cursor, 1.4);
+    cursor += 15;
     ctx.fillStyle = COL.ink;
-    ctx.font = sans(560, 13.5);
+    ctx.font = sans(560, 12.5);
     var lines = wrapLines(ctx, d.review, innerW);
     lines.forEach(function (l) {
       ctx.fillText(l, left, cursor);
-      cursor += 21;
+      cursor += 20;
     });
 
-    cursor += 14;
+    cursor += 16;
 
     // ---- codes
     var codeTop = cursor;
-    var bcH = 34;
-    var bcW = innerW - 60;
+    var bcH = 44;
+    var qrSize = 72;
+    var bcW = innerW - qrSize - 16;
     var bc = code39Bars(d.barcode);
-    ctx.save();
     var sx = bcW / bc.total;
     ctx.fillStyle = COL.ink;
     bc.bars.forEach(function (b) {
-      ctx.fillRect(left + b.x * sx, codeTop, Math.max(0.8, b.w * sx), bcH);
+      ctx.fillRect(left + b.x * sx, codeTop, Math.max(0.7, b.w * sx), bcH);
     });
-    ctx.restore();
     ctx.fillStyle = COL.mut;
-    ctx.font = mono(400, 7.5);
-    drawTracked(ctx, d.barcode, left + bcW / 2, codeTop + bcH + 14, 2.4, 'center');
+    ctx.font = mono(400, 8);
+    drawTracked(ctx, d.barcode, left + bcW / 2, codeTop + bcH + 11, 2, 'center');
 
-    // qr
-    var qrSize = 46;
-    drawQRCanvas(ctx, right - qrSize, codeTop + 2, qrSize, shareURL());
+    drawQRCanvas(ctx, right - qrSize, codeTop, qrSize, shareURL());
 
-    cursor = codeTop + bcH + 30;
+    cursor = codeTop + bcH + 24;
 
     // ---- thanks
     ctx.textAlign = 'center';
     ctx.fillStyle = COL.soft;
-    ctx.font = sans(400, 11);
-    ctx.fillText('올해도 수고하셨습니다.', cx, cursor + 6);
-    cursor += 24;
+    ctx.font = sans(400, 10.5);
+    ctx.fillText('올해도 수고하셨습니다.', cx, cursor);
+    cursor += 19;
     ctx.fillStyle = COL.mut;
-    ctx.font = mono(400, 7.6);
+    ctx.font = mono(400, 8);
     ctx.fillText('본 영수증은 세금 계산서가 아닙니다.', cx, cursor);
-    cursor += 12;
+    cursor += 14;
     ctx.fillText('환불은 2027년 1월 1일에 다시 시작됩니다.', cx, cursor);
     ctx.textAlign = 'left';
-    cursor += 26;
 
-    // ---- stamp
-    drawStamp(ctx, right - 36, cursor + 30, 36, d.stamp);
-    cursor += 62;
+    // ---- stamp (종이 아래쪽 여백에)
+    drawStamp(ctx, right - 15 - 31, cursor + 14 + 31, 31, d.stamp);
+    cursor += 14 + 62;
 
-    return cursor - y + 12;
+    ctx.restore();
+    return (cursor + 6) * k;
   }
 
   function drawStamp(ctx, cx, cy, r, text) {
     ctx.save();
     ctx.translate(cx, cy);
     ctx.rotate(-11 * Math.PI / 180);
-    ctx.globalAlpha = 0.82;
+    ctx.globalAlpha = 0.8;
     ctx.strokeStyle = COL.accent;
-    ctx.lineWidth = 2.2;
+    ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.arc(0, 0, r, 0, Math.PI * 2);
     ctx.stroke();
-    ctx.lineWidth = 0.9;
-    ctx.beginPath();
-    ctx.arc(0, 0, r - 4.5, 0, Math.PI * 2);
-    ctx.stroke();
     ctx.fillStyle = COL.accent;
     ctx.textAlign = 'center';
-    ctx.font = mono(400, 6.5);
-    drawTracked(ctx, '2026', 0, -r + 13, 1.2, 'center');
-    ctx.font = sans(800, 12);
+    ctx.font = mono(400, 6);
+    drawTracked(ctx, '2026', 0, -r + 12, 1, 'center');
+    ctx.font = sans(800, 11);
     ctx.fillText(text, 0, 4);
-    ctx.font = mono(400, 5.5);
-    drawTracked(ctx, '확인', 0, r - 5, 1, 'center');
+    ctx.font = mono(400, 5);
+    drawTracked(ctx, '확인', 0, r - 6, 0.8, 'center');
     ctx.restore();
     ctx.textAlign = 'left';
   }
@@ -1031,7 +1036,7 @@
 
   function drawQRCanvas(ctx, x, y, size, text) {
     try {
-      var qr = qrcode(0, 'M');
+      var qr = qrcode(0, 'L');
       qr.addData(text, 'Byte');
       qr.make();
       var n = qr.getModuleCount();
@@ -1106,13 +1111,13 @@
     ctx.textAlign = 'center';
     ctx.fillStyle = '#6b6b66';
     ctx.font = mono(400, 20);
-    drawTracked(ctx, '2026년 결산', W / 2, 132, 5, 'center');
+    drawTracked(ctx, '2026년 결산', W / 2, 120, 5, 'center');
     ctx.fillStyle = '#f2f1ec';
     ctx.font = sans(760, 62);
-    ctx.fillText('2026 내 영수증', W / 2, 214);
+    ctx.fillText('2026 내 영수증', W / 2, 198);
     ctx.fillStyle = '#8d887c';
     ctx.font = mono(400, 19);
-    drawTracked(ctx, '올해의 고생 결산서', W / 2, 258, 4, 'center');
+    drawTracked(ctx, '올해의 고생 결산서', W / 2, 240, 4, 'center');
 
     var pw = 800;
     var layer = document.createElement('canvas');
@@ -1121,8 +1126,8 @@
     var lctx = layer.getContext('2d');
     var natural = drawContent(lctx, 0, 0, pw, d);
 
-    var top = 312;
-    var maxH = 1466;
+    var top = 272;
+    var maxH = 1560;
     var scale = Math.min(1, maxH / natural);
     var finalH = natural * scale;
     var py = top + Math.max(0, (maxH - finalH) / 2);
@@ -1139,7 +1144,7 @@
     var url = 'ajh080808-stack.github.io/my-2026-receipt';
     ctx.fillStyle = '#55554f';
     ctx.font = mono(400, 17);
-    drawTracked(ctx, url, W / 2, 1856, 2.5, 'center');
+    drawTracked(ctx, url, W / 2, 1878, 2.5, 'center');
 
     var blob = await new Promise(function (res) { cv.toBlob(res, 'image/png'); });
     if (!blob) { toast('이미지를 만들지 못했습니다'); return; }
