@@ -16,7 +16,7 @@
   --line:rgba(241,240,235,.13);
   --line-soft:rgba(241,240,235,.07);
   --accent:#c0402a;
-  --mono:"IBM Plex Mono","Noto Sans Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --mono:"IBM Plex Mono","Pretendard Variable",Pretendard,"Noto Sans Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   --ease:cubic-bezier(.22,.61,.36,1);
 }

@@ -686,7 +686,7 @@
   /* ---------------- canvas export ---------------- */
 
   var SANS_STACK = '"Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif';
-  var MONO_STACK = '"IBM Plex Mono", "Noto Sans Mono", monospace';
+  var MONO_STACK = '"IBM Plex Mono", "Pretendard Variable", "Noto Sans Mono", monospace';
 
   function sans(w, s) { return w + ' ' + s + 'px ' + SANS_STACK; }
   function mono(w, s) { return w + ' ' + s + 'px ' + MONO_STACK; }
@@ -786,11 +786,28 @@
     }
 
     // ---- head
+    ctx.strokeStyle = COL.ink;
+    ctx.lineJoin = 'round';
+    ctx.save();
+    ctx.translate(cx - 9, cursor - 2);
+    ctx.scale(0.75, 0.75);
+    ctx.lineWidth = 1.9;
+    ctx.stroke(new Path2D('M3.5 2.5h17v22.2l-2.8-1.7-2.7 1.7-2.5-1.7-2.5 1.7-2.7-1.7-2.8 1.7z'));
+    ctx.lineWidth = 1.5;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(7.5, 8); ctx.lineTo(16.5, 8);
+    ctx.moveTo(7.5, 12); ctx.lineTo(16.5, 12);
+    ctx.moveTo(7.5, 16); ctx.lineTo(13, 16);
+    ctx.stroke();
+    ctx.restore();
+    cursor += 28;
+
     ctx.fillStyle = COL.ink;
     ctx.font = sans(760, 17);
     ctx.textAlign = 'center';
-    ctx.fillText('2026 내 영수증', cx, cursor + 12);
-    cursor += 30;
+    ctx.fillText('2026 내 영수증', cx, cursor + 10);
+    cursor += 28;
     ctx.fillStyle = COL.mut;
     ctx.font = mono(400, 8.5);
     drawTracked(ctx, '올해의 고생 결산서', cx, cursor, 2, 'center');
@@ -849,9 +866,9 @@
       cursor += 4;
     });
 
-    cursor += 10;
+    cursor += 12;
     hair(cursor, 0.16);
-    cursor += 14;
+    cursor += 20;
 
     // ---- sums
     function sumRow(kk, vv, faint) {
@@ -864,7 +881,6 @@
       ctx.textAlign = 'left';
       cursor += faint ? 13 : 15;
     }
-    cursor -= 8;
     sumRow('소계', fmt(d.subtotal));
     sumRow(d.empties[0], '0', true);
     sumRow(d.empties[1], '0', true);
@@ -949,7 +965,7 @@
 
     drawQRCanvas(ctx, right - qrSize, codeTop, qrSize, shareURL());
 
-    cursor = codeTop + bcH + 24;
+    cursor = codeTop + bcH + 32;
 
     // ---- thanks
     ctx.textAlign = 'center';
