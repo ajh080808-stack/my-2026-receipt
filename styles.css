@@ -222,7 +222,7 @@ input[type="range"]::-moz-range-thumb{
   color:var(--text-mut);padding-bottom:12px;border-bottom:1px solid var(--line-soft);
 }
 .printer{
-  position:relative;width:100%;margin:34px auto 0;
+  position:relative;width:100%;margin:34px auto 46px;
   border-radius:13px 13px 5px 5px;
   padding:22px 22px 0;
   background:linear-gradient(178deg,#2e2e33 0%,#212125 38%,#171719 76%,#121214 100%);
@@ -256,10 +256,10 @@ input[type="range"]::-moz-range-thumb{
 }
 .printer-tongue{
   position:absolute;left:50%;transform:translateX(-50%);
-  bottom:-14px;width:86%;height:70px;z-index:3;
+  bottom:-40px;width:82%;height:53px;z-index:3;
   background:linear-gradient(180deg,#f4f1e8 0%,#ece7da 62%,#e3ddcd 100%);
-  border-radius:0 0 1px 1px;
-  box-shadow:0 -1px 0 rgba(0,0,0,.4),0 20px 32px -18px rgba(0,0,0,.95);
+  border-radius:0 0 2px 2px;
+  box-shadow:0 -1px 0 rgba(0,0,0,.45),0 22px 30px -20px rgba(0,0,0,.95);
 }
 .printer-tongue::before{
   content:"";position:absolute;left:-3px;right:-3px;top:-4px;height:7px;
@@ -330,7 +330,7 @@ input[type="range"]::-moz-range-thumb{
 
 /* printer in stage */
 .print-unit{width:100%;max-width:392px;margin:0 auto;position:relative;z-index:1}
-.print-unit .printer{padding:20px 20px 0;margin-top:0}
+.print-unit .printer{padding:20px 20px 0;margin:0}
 @keyframes printerJitter{
   0%{transform:translate3d(0,0,0)}
   25%{transform:translate3d(.35px,.4px,0)}
