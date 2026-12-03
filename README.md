@@ -29,3 +29,7 @@ python3 -m http.server 8000
 ## 선봄 AI 박람회
 
 2026년 12월 15일부터 21일까지 열리는 선봄 AI 박람회 투표 부스 출품작입니다.
+
+- 부스: 2026 내 영수증
+- 주소: https://ajh080808-stack.github.io/my-2026-receipt/
+- 만든 사람: 라이프오토랩
