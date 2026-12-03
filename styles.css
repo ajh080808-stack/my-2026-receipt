@@ -530,8 +530,9 @@ input[type="range"]::-moz-range-thumb{
   h1.title{font-size:33px;line-height:1.08;letter-spacing:-.045em;margin-top:16px}
   .lede{font-size:13.5px;margin-top:16px}
   .panel{margin-top:30px}
-  .mode{height:46px;font-size:12.5px}
+  .mode{height:48px;font-size:12.5px}
   .mode small{font-size:8px}
+  .chip{height:34px;padding:0 12px}
   .slider{padding:13px 0 11px}
   .slider-name{font-size:13px}
   .slider-val b{font-size:15px}
