@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 내 영수증</title>
+<meta name="description" content="야근, 커피, AI 구독료까지. 2026년 한 해를 감열지 영수증 한 장으로 뽑아 드립니다. 가입 없이 30초.">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:title" content="2026 내 영수증">
+<meta property="og:description" content="올해의 고생 총액을 영수증으로 계산해 드립니다.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 28'%3E%3Crect width='24' height='28' fill='%230b0b0c'/%3E%3Cpath d='M5 3h14v21l-2.3-1.6L14.4 24 12 22.3 9.6 24l-2.3-1.6L5 24z' fill='%23f4f1e8'/%3E%3Cpath d='M8 8h8M8 12h8M8 16h5' stroke='%230b0b0c' stroke-width='1.3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="site-head">
+  <div class="brand">
+    <svg viewBox="0 0 24 28" fill="none" aria-hidden="true">
+      <path d="M3.5 2.5h17v22.2l-2.8-1.7-2.7 1.7-2.5-1.7-2.5 1.7-2.7-1.7-2.8 1.7z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M7.5 8h9M7.5 12h9M7.5 16h5.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+    <span class="brand-name">2026 내 영수증</span>
+    <span class="brand-tag">Seonbom 2026</span>
+  </div>
+  <div class="head-right">
+    <button class="sound-btn" id="soundBtn" type="button" aria-pressed="true">
+      <span class="dot"></span><span id="soundLabel">소리 켜짐</span>
+    </button>
+  </div>
+</header>
+
+<main class="app">
+  <div class="col-main">
+    <section class="intro">
+      <p class="kicker">2026년 결산 / 12월 한정</p>
+      <h1 class="title">2026년, 나는<br><em>얼마나</em> 고생했나</h1>
+      <p class="lede">숫자 몇 개만 움직이면 <b>감열지 영수증</b> 한 장이 나옵니다. 가입 없이 30초, 저장은 이미지로.</p>
+    </section>
+
+    <section class="panel" aria-label="영수증 입력">
+      <span class="field-label">업종 선택</span>
+      <div class="modes" role="tablist" aria-label="모드">
+        <button class="mode" role="tab" data-mode="worker" aria-selected="true" type="button">직장인<small>office</small></button>
+        <button class="mode" role="tab" data-mode="maker" aria-selected="false" type="button">AI 메이커<small>builder</small></button>
+        <button class="mode" role="tab" data-mode="grower" aria-selected="false" type="button">갓생러<small>daily</small></button>
+      </div>
+
+      <div class="name-row">
+        <div class="name-field">
+          <label class="field-label" for="nameInput">고객명 (선택)</label>
+          <input class="name-input" id="nameInput" type="text" maxlength="12" placeholder="2026 생존자" autocomplete="off" spellcheck="false">
+        </div>
+        <span class="name-meta" id="nameMeta">실명 아니어도 됩니다</span>
+      </div>
+
+      <div class="sliders" id="sliders"></div>
+
+      <div class="presets" id="presets"><span>프리셋</span></div>
+
+      <div class="print-wrap">
+        <button class="btn-print" id="printBtn" type="button">
+          <span>영수증 뽑기</span>
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="print-note">감열 프린터 소리가 납니다. 위에서 끌 수 있습니다.</p>
+      </div>
+
+      <div class="shared-note" id="sharedNote">
+        <b>친구가 뽑은 영수증</b>을 보고 있습니다. 숫자를 바꾸면 내 영수증이 됩니다.
+        <br><button type="button" id="myOwnBtn">내 값으로 새로 뽑기</button>
+      </div>
+    </section>
+  </div>
+
+  <aside class="station" aria-hidden="true">
+    <div class="station-label"><span>Thermal printer</span><span>80mm / 2026</span></div>
+    <div class="printer">
+      <div class="slot">
+        <div class="printer-tongue"></div>
+      </div>
+      <div class="printer-face">
+        <span class="printer-brand">Thermal 80</span>
+        <span class="printer-model">SNB-2026</span>
+      </div>
+      <div class="printer-foot">
+        <div class="led-row"><span class="led on"></span><span class="led-txt">Ready</span></div>
+        <div class="vents"><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <dl class="spec">
+      <div><dt>용지</dt><dd>감열지 80mm, 2026년산</dd></div>
+      <div><dt>출력</dt><dd>1매 / 무제한</dd></div>
+      <div><dt>환불</dt><dd>불가</dd></div>
+      <div><dt>보관</dt><dd>스토리에</dd></div>
+    </dl>
+    <p class="station-foot">A5 규격은 없습니다.<br>영수증은 손바닥만 합니다.</p>
+  </aside>
+</main>
+
+<footer class="site-foot">
+  <p class="foot-note">2026 내 영수증 / Seonbom AI Expo<br>Made with Pickle</p>
+  <p class="foot-right">올해도 수고하셨습니다.<br>영수증은 보관하지 않으셔도 됩니다.</p>
+</footer>
+
+<!-- ================= print stage ================= -->
+<div class="stage" id="stage" role="dialog" aria-modal="true" aria-label="영수증 출력" aria-hidden="true">
+  <div class="stage-bar">
+    <div class="left">
+      <button class="icon-btn" id="closeBtn" type="button" aria-label="닫기">
+        <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <div class="stage-status"><span class="led" id="stageLed"></span><span id="stageStatus">출력 준비</span></div>
+    </div>
+    <button class="sound-btn" id="soundBtn2" type="button" aria-pressed="true">
+      <span class="dot"></span><span id="soundLabel2">소리 켜짐</span>
+    </button>
+  </div>
+
+  <div class="stage-body">
+    <div class="print-unit">
+      <div class="printer">
+        <div class="slot"></div>
+        <div class="printer-face">
+          <span class="printer-brand">Thermal 80</span>
+          <span class="printer-model">SNB-2026</span>
+        </div>
+        <div class="printer-foot">
+          <div class="led-row"><span class="led" id="printerLed"></span><span class="led-txt" id="printerTxt">Standby</span></div>
+          <div class="vents"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <div class="paper-clip" id="paperClip">
+        <article class="paper" id="paper" aria-live="polite"></article>
+      </div>
+    </div>
+
+    <div class="stage-side" id="stageSide">
+      <h2 class="stage-headline" id="sideHeadline">올해의 고생 총액<br><span>0원</span></h2>
+      <p class="stage-copy" id="sideCopy">30초면 충분합니다. 마음에 들면 저장하고, 친구 영수증도 뽑아주세요.</p>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="saveBtn" type="button">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5v8.5M4.6 6.6L8 10l3.4-3.4M2 12.5v1.2h12v-1.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          이미지로 저장 (9:16)
+        </button>
+        <button class="btn btn-ghost" id="copyBtn" type="button">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.4 9.6a2.6 2.6 0 003.7 0l2-2a2.6 2.6 0 00-3.7-3.7l-1 1M9.6 6.4a2.6 2.6 0 00-3.7 0l-2 2a2.6 2.6 0 003.7 3.7l1-1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          링크 복사
+        </button>
+        <button class="btn btn-quiet" id="againBtn" type="button">다시 뽑기</button>
+      </div>
+      <p class="share-hint">이미지는 1080 x 1920 / 인스타 스토리에 맞춰 저장됩니다.<br>링크를 보내면 친구도 같은 영수증을 봅니다.</p>
+
+      <div class="vote">
+        <p id="voteCopy">웃었으면 한 표만. 영수증은 다시 뽑을 수 있습니다.</p>
+        <a href="https://www.seonbom.com/expo" target="_blank" rel="noopener">선봄 AI 박람회 부스 보기</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript><p style="max-width:640px;margin:40px auto;padding:0 24px;color:#9c9c96">이 영수증은 자바스크립트로 인쇄됩니다. 브라우저 설정에서 스크립트를 켜 주세요.</p></noscript>
+
+<script src="vendor/qrcode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
